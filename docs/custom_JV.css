@@ -1,0 +1,561 @@
+/* =========================
+   BASE
+========================= */
+.reveal {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 22px;
+  background: "white";
+  color: #1e293b;
+  line-height: 1.6;
+}
+.reveal .slides section {
+  padding: 0.1em 0.2em;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+/* =========================
+   TÍTULOS
+========================= */
+.reveal h1, .reveal h2, .reveal h3 {
+  color: #1e3a8a;
+  letter-spacing: -0.01em;
+}
+.reveal h1 {
+  font-size: 2.4em;
+  font-weight: 800;
+  color: white;
+}
+
+/* h2 = barra de título do slide */
+.reveal h2 {
+  font-size: 1.25em;
+  font-weight: 700;
+  background: #1e3a8a;
+  color: white !important;
+  padding: 0.38em 0.9em;
+  border-radius: 8px;
+  margin-top: 0;
+  margin-bottom: 0.6em;
+  letter-spacing: 0.01em;
+}
+
+.reveal h3 { font-size: 1.05em; font-weight: 600; color: #1e3a8a; }
+
+.reveal p, .reveal li {
+  font-size: 0.97em;
+  line-height: 1.65;
+  color: #334155;
+}
+.reveal ul { margin: 0.3em 0 0 1em; }
+.reveal ul li::marker { color: #3b82f6; }
+
+/* =========================
+   SLIDES DE CAPÍTULO (# Titulo)
+========================= */
+.reveal .slides section.level1 {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #1e3a8a !important;
+}
+.reveal .slides section.level1 h1 {
+  font-size: 2.2em;
+  font-weight: 800;
+  color: white;
+  border-bottom: 3px solid rgba(255,255,255,0.3);
+  padding-bottom: 0.3em;
+  margin-bottom: 0.2em;
+}
+.reveal .slides section.level1 p {
+  color: rgba(255,255,255,0.75);
+  font-size: 1em;
+}
+
+/* =========================
+   SLIDE DE TÍTULO (capa)
+========================= */
+.reveal .title-slide {
+  background: linear-gradient(120deg, #1e3a8a, #7c3aed, #0f766e);
+  color: white;
+}
+.reveal .title-slide h1,
+.reveal .title-slide h2,
+.reveal .title-slide p { color: white; }
+
+/* =========================
+   COLUNAS — corrigido para Quarto/Revealjs
+========================= */
+.reveal .slides .columns {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 1rem !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+.reveal .slides .column {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.55rem !important;
+  min-width: 0 !important;
+}
+
+/* boxes dentro de coluna crescem igualmente */
+.reveal .slides .column > .box-blue,
+.reveal .slides .column > .box-purple,
+.reveal .slides .column > .box-green,
+.reveal .slides .column > .box-orange,
+.reveal .slides .column > .box-red,
+.reveal .slides .column > .card-neutral,
+.reveal .slides .column > .card-dark,
+.reveal .slides .column > .card-stat,
+.reveal .slides .column > .card-resposta {
+  flex: 1;
+  margin: 0 !important;
+}
+
+/* =========================
+   BOXES — estilo dashboard
+========================= */
+.box-blue,
+.box-purple,
+.box-green,
+.box-orange,
+.box-red {
+  background: #f9fafb;
+  border-radius: 10px;
+  padding: 0.75em 1em;
+  font-size: 0.97em;
+  line-height: 1.65;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid transparent;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.box-blue   { border-top-color: #3b82f6; }
+.box-purple { border-top-color: #8b5cf6; }
+.box-green  { border-top-color: #10b981; }
+.box-orange { border-top-color: #f59e0b; }
+.box-red    { border-top-color: #ef4444; }
+
+/* label de título interno da box */
+.box-blue   p strong:first-child { color: #2563eb; font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.07em; display: block; margin-bottom: 0.2em; }
+.box-purple p strong:first-child { color: #7c3aed; font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.07em; display: block; margin-bottom: 0.2em; }
+.box-green  p strong:first-child { color: #059669; font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.07em; display: block; margin-bottom: 0.2em; }
+.box-orange p strong:first-child { color: #d97706; font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.07em; display: block; margin-bottom: 0.2em; }
+.box-red    p strong:first-child { color: #dc2626; font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.07em; display: block; margin-bottom: 0.2em; }
+
+/* =========================
+   CARD NEUTRO
+========================= */
+.card-neutral {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.75em 1em;
+  font-size: 0.95em;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.card-neutral p strong:first-child,
+.card-neutral > strong:first-child {
+  display: block;
+  font-weight: 700;
+  color: #1e3a8a;
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5em;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.3em;
+}
+
+/* =========================
+   CARD STAT
+========================= */
+.card-stat {
+  background: linear-gradient(135deg, #1e3a8a, #0f766e);
+  color: white;
+  border-radius: 10px;
+  padding: 0.8em 1em;
+  text-align: center;
+}
+.card-stat p strong:first-child {
+  display: block;
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+  font-weight: 400;
+  margin-bottom: 0.1em;
+  color: white;
+}
+.card-stat p strong:nth-child(2),
+.card-stat > p:first-child strong {
+  font-size: 2.2em;
+  font-weight: 900;
+  line-height: 1.1;
+  display: block;
+  color: white;
+}
+.card-stat p { color: rgba(255,255,255,0.85); font-size: 0.8em; margin: 0; }
+
+/* =========================
+   CARD RESPOSTA (MELHORADO)
+========================= */
+.card-resposta {
+  background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+  color: white;
+  border-radius: 12px;
+  padding: 0.9em 1.1em;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  border: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25em;
+}
+
+/* remove espaçamentos inconsistentes internos */
+.card-resposta p {
+  color: white;
+  margin: 0;
+  line-height: 1.35;
+}
+
+/* título do card */
+.card-resposta p strong:first-child {
+  display: block;
+  font-size: 0.72em;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.85;
+  font-weight: 500;
+  margin-bottom: 0.2em;
+}
+
+/* valor principal (destaque real) */
+.card-resposta code {
+  background: rgba(255,255,255,0.18);
+  color: white;
+  font-size: 1.35em;
+  font-weight: 900;
+  padding: 0.15em 0.5em;
+  border-radius: 7px;
+  display: inline-block;
+  margin: 0.2em auto;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
+}
+
+/* texto complementar */
+.card-resposta p:last-child {
+  font-size: 0.8em;
+  opacity: 0.85;
+  margin-top: 0.1em;
+}
+
+/* efeito hover leve (opcional, mas melhora apresentação) */
+.card-resposta:hover {
+  transform: translateY(-2px);
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+/* =========================
+   CARD ESCURO
+========================= */
+.card-dark {
+  background: #1e293b;
+  color: white;
+  border-radius: 10px;
+  padding: 0.8em 1em;
+  font-size: 0.93em;
+}
+.card-dark p { color: rgba(255,255,255,0.9); margin: 0.2em 0; font-size: 0.9em; }
+.card-dark p strong:first-child {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.72em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: inline;
+  font-weight: 400;
+}
+.card-dark code {
+  background: rgba(255,255,255,0.12);
+  color: #e2e8f0;
+  padding: 0.15em 0.45em;
+  border-radius: 5px;
+  font-size: 0.85em;
+  margin: 0.1em;
+  display: inline-block;
+}
+.alpha {
+  background: #3b82f6;
+  border-radius: 6px;
+  padding: 0.2em 0.7em;
+  font-size: 1em;
+  font-weight: 800;
+  color: white;
+  display: inline-block;
+}
+
+/* =========================
+   GRADE 2x2
+========================= */
+.grid-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4em;
+  margin-top: 0.4em;
+}
+.cell {
+  padding: 0.4em 0.65em;
+  border-radius: 7px;
+  font-size: 0.88em;
+  font-weight: 600;
+}
+.cell-blue   { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+.cell-red    { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.cell-green  { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+.cell-gray   { background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; }
+
+/* =========================
+   BADGES E TAGS
+========================= */
+.badge {
+  display: inline-block;
+  padding: 0.18em 0.6em;
+  border-radius: 5px;
+  font-size: 0.74em;
+  font-weight: 700;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+}
+.badge-blue   { background: #2563eb; }
+.badge-purple { background: #7c3aed; }
+.badge-green  { background: #059669; }
+.badge-orange { background: #ea580c; }
+
+.tag {
+  display: inline-block;
+  padding: 0.15em 0.5em;
+  border-radius: 5px;
+  font-size: 0.78em;
+  font-weight: 500;
+  margin: 0.1em 0.05em;
+  vertical-align: middle;
+}
+.tag-blue   { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+.tag-green  { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+.tag-orange { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+.tag-purple { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; }
+.tag-gray   { background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; }
+.tag-red    { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+/* =========================
+   BLOCOS DE VARIÁVEL
+========================= */
+.var-block {
+  padding: 0.4em 0.6em 0.4em 0.8em;
+  font-size: 0.9em;
+  margin-bottom: 0.4em;
+}
+.var-block-blue   { border-left: 4px solid #3b82f6; }
+.var-block-green  { border-left: 4px solid #10b981; }
+.var-block-orange { border-left: 4px solid #f59e0b; }
+
+/* =========================
+   FATORES / CONDIÇÕES
+========================= */
+.fator-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 0.9em;
+  color: #334155;
+  padding: 0.32em 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+.fator-row:last-child { border-bottom: none; }
+
+.cond-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+  font-size: 0.88em;
+  color: #334155;
+  padding: 0.3em 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+.cond-row:last-child { border-bottom: none; }
+
+.cond-badge {
+  padding: 0.12em 0.45em;
+  border-radius: 4px;
+  font-size: 0.76em;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 0.1em;
+}
+
+/* =========================
+   DESTAQUES
+========================= */
+.highlight-blue   { color: #2563eb; font-weight: 600; }
+.highlight-purple { color: #7c3aed; font-weight: 600; }
+.highlight-green  { color: #059669; font-weight: 600; }
+.highlight-orange { color: #d97706; font-weight: 600; }
+
+/* =========================
+   CÓDIGO
+========================= */
+.reveal pre code {
+  font-size: 0.78em;
+  background: #0f172a;
+  color: #e5e7eb;
+  border-radius: 8px;
+  padding: 1em;
+}
+code {
+  background: #eef2ff;
+  color: #1e3a8a;
+  padding: 0.15em 0.4em;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+
+/* =========================
+   UTILITÁRIOS
+========================= */
+.center { text-align: center; }
+.small  { font-size: 0.85em; }
+
+/* =========================
+   JUSTIFY GLOBAL EM BLOCOS
+========================= */
+
+.reveal .slides section p,
+.reveal .slides section li {
+  text-align: justify;
+}
+
+/* garante justify dentro de todos os cards e boxes */
+.box-blue,
+.box-purple,
+.box-green,
+.box-orange,
+.box-red,
+.card-neutral,
+.card-dark,
+.card-stat,
+.card-resposta {
+  text-align: justify;
+}
+
+/* garante que listas internas também fiquem justificadas */
+.box-blue ul,
+.box-purple ul,
+.box-green ul,
+.box-orange ul,
+.box-red ul,
+.card-neutral ul,
+.card-dark ul,
+.card-stat ul,
+.card-resposta ul {
+  text-align: justify;
+}
+
+/* =========================
+   CAPA — estilo separado
+========================= */
+
+.reveal .title-slide {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.82) 0%,
+    rgba(124, 58, 237, 0.82) 50%,
+    rgba(5, 150, 105, 0.82) 100%
+  ) !important;
+
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  padding: 2em;
+  backdrop-filter: blur(2px);
+}
+
+/* camada escura suave sobre a imagem */
+.reveal .title-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.30);
+  z-index: 0;
+}
+
+/* conteúdo acima da sobreposição */
+.reveal .title-slide > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* título principal */
+.reveal .title-slide h1 {
+  font-size: 2.9em;
+  font-weight: 800;
+  color: white !important;
+  margin-bottom: 0.22em;
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 18px rgba(0,0,0,0.35);
+}
+
+/* subtítulo */
+.reveal .title-slide h2 {
+  background: transparent !important;
+  color: rgba(255,255,255,0.95) !important;
+  font-size: 1.2em;
+  font-weight: 500;
+  margin-top: 0;
+  margin-bottom: 1.2em;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* autor */
+.reveal .title-slide .author {
+  font-size: 1em;
+  color: rgba(255,255,255,0.92) !important;
+  margin-top: 1.8em;
+  font-weight: 600;
+}
+
+/* instituto */
+.reveal .title-slide .institute {
+  font-size: 0.9em;
+  color: rgba(255,255,255,0.80) !important;
+  margin-top: 0.35em;
+}
+
+/* remove qualquer barra azul herdada */
+.reveal .title-slide h2::before,
+.reveal .title-slide h2::after {
+  display: none !important;
+}
+
+/* força exibição do título */
+.reveal .title-slide h1 {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: white !important;
+  z-index: 10;
+  position: relative;
+}
